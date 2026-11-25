@@ -31,10 +31,6 @@ public class StudentDataController {
 
         CreateStudentResponseDto result  = StudentDataService.createStudent(createStudentRequestDto);
 
-        if(result == null){
-            return ResponseEntity.status(HttpStatus.CONFLICT).build();
-        }
-
         return ResponseEntity.status(HttpStatus.OK).body(result);
     }
 

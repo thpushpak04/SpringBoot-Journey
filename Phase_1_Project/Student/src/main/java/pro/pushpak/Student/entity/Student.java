@@ -13,7 +13,7 @@ public class Student {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long roll_no;
+    private Long rollNo;
 
     private String name;
     private String course;
@@ -22,13 +22,12 @@ public class Student {
     private String schoolName;
     private Boolean feesPaid;
 
-
-    public Long getRoll_no() {
-        return roll_no;
+    public Long getRollNo() {
+        return rollNo;
     }
 
-    public void setRoll_no(Long roll_no) {
-        this.roll_no = roll_no;
+    public void setRollNo(Long rollNo) {
+        this.rollNo = rollNo;
     }
 
     public String getName() {

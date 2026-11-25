@@ -1,6 +1,10 @@
 package pro.pushpak.Student.exception;
 
 
-public class DuplicateStudentException extends Exception{
+public class DuplicateStudentException extends RuntimeException{
+
+    public DuplicateStudentException(String message){
+        super(message);
+    }
 
 }

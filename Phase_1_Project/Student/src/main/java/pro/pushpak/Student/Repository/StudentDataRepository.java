@@ -7,4 +7,5 @@ import pro.pushpak.Student.entity.Student;
 @Repository
 public interface StudentDataRepository extends JpaRepository<Student,Long> {
 
+    Boolean existsByEmail(String email);
 }

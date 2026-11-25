@@ -7,9 +7,11 @@ import pro.pushpak.Student.dto.CreateStudentResponseDto;
 import pro.pushpak.Student.dto.UpdateStudentRequestDto;
 import pro.pushpak.Student.dto.UpdateStudentResponseDto;
 import pro.pushpak.Student.entity.Student;
+import pro.pushpak.Student.exception.DuplicateStudentException;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.NoSuchElementException;
 import java.util.Optional;
 
 @Service
@@ -23,19 +25,24 @@ public class StudentDataService {
     // create student method;
     public static CreateStudentResponseDto createStudent(CreateStudentRequestDto createStudentRequestDto){
         Student studentres = mapToEntity(createStudentRequestDto);
+        String email_id = studentres.getEmail();
 
-        CreateStudentResponseDto createStudentResponseDto_result
-                = mapTODto(studentDataRepository.save(studentres));
+        if(emailExists(email_id)){
+            throw new DuplicateStudentException("Student with email "+ studentres.getEmail()+ " already exists");
+        }
 
-        return createStudentResponseDto_result;
+        return mapTODto(studentDataRepository.save(studentres));
 
     }
 
     //find student by id
     public static CreateStudentResponseDto findStudent(Long id){
 
-       Optional<Student> result = studentDataRepository.findById(id);
-       return mapTODto(result.get());
+       Student result = studentDataRepository
+               .findById(id)
+               .orElseThrow(()-> new NoSuchElementException("this value "+id+" is not present"));
+
+       return mapTODto(result);
     }
 
     //findAll students
@@ -79,7 +86,7 @@ public class StudentDataService {
         CreateStudentResponseDto createStudentResponseDto = new CreateStudentResponseDto();
 
         createStudentResponseDto.setName(student.getName());
-        createStudentResponseDto.setRoll_no(student.getRoll_no());
+        createStudentResponseDto.setRoll_no(student.getRollNo());
         createStudentResponseDto.setCourse(student.getCourse());
         createStudentResponseDto.setEmail(student.getEmail());
         createStudentResponseDto.setSchoolName(student.getSchoolName());
@@ -110,7 +117,7 @@ public class StudentDataService {
         updateStudentResponseDto.setEmail(res.getEmail());
         updateStudentResponseDto.setName(res.getName());
         updateStudentResponseDto.setSchoolName(res.getSchoolName());
-        updateStudentResponseDto.setRoll_no(res.getRoll_no());
+        updateStudentResponseDto.setRoll_no(res.getRollNo());
         updateStudentResponseDto.setFeesPaid(res.getFeesPaid());
         updateStudentResponseDto.setDataCreated(res.getDataCreated());
 
@@ -131,6 +138,11 @@ public class StudentDataService {
         student.setSchoolName("Kendriya Vidyalaya");
 
         return student;
+    }
+
+    //checking whether same email exists in DB or not>>>
+    public static boolean emailExists(String email){
+        return studentDataRepository.existsByEmail(email);
     }
 
 
