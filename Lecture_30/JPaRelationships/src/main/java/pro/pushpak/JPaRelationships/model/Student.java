@@ -1,10 +1,7 @@
 package pro.pushpak.JPaRelationships.model;
 
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -24,5 +21,10 @@ public class Student {
 
     private String name;
 
+    @ManyToOne//(optional = false) //showing not null to Java
+    @JoinColumn(
+            name = "dept_id"
+            //nullable = false    // showing not null to SQL
+    )
     private Department department;
 }

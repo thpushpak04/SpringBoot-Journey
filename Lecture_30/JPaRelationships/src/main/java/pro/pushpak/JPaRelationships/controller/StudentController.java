@@ -2,6 +2,7 @@ package pro.pushpak.JPaRelationships.controller;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import pro.pushpak.JPaRelationships.model.Student;
@@ -18,5 +19,10 @@ public class StudentController {
     }
 
     @PostMapping
-    public ResponseEntity<Student> createStudent
+    public ResponseEntity<String> createStudent(
+            @RequestBody Student student){
+
+        studentService.makeStudent(student);
+        return ResponseEntity.ok("in progress");
+    }
 }
