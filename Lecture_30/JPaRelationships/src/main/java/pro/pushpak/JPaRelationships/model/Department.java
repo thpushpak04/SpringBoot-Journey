@@ -1,9 +1,6 @@
 package pro.pushpak.JPaRelationships.model;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -25,5 +22,6 @@ public class Department {
 
     private String name;
 
-    //private List<Student> studentList; // bidirectional relationship 1 to many
+    @OneToMany(mappedBy = "dept_id")
+    private List<Student> studentList; // bidirectional relationship 1 to many
 }
