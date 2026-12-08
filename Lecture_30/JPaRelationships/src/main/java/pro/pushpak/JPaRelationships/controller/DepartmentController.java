@@ -2,10 +2,7 @@ package pro.pushpak.JPaRelationships.controller;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import pro.pushpak.JPaRelationships.model.Department;
 import pro.pushpak.JPaRelationships.service.DepartmentService;
 import pro.pushpak.JPaRelationships.service.StudentService;
@@ -25,6 +22,15 @@ public class DepartmentController {
             @RequestBody Department department){
 
         departmentService.makeDepartment(department);
+        return ResponseEntity.ok("DONE");
+    }
+
+    @PostMapping("/withStudent")
+    public ResponseEntity<String> createDepartment(
+            @RequestBody Department department,
+            @RequestParam String studentName){
+
+        departmentService.makeDepartment(department,studentName);
         return ResponseEntity.ok("DONE");
     }
 

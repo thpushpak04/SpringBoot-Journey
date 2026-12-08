@@ -22,15 +22,16 @@ public class StudentService {
     }
 
     @Transactional
-    public void makeStudent(Student student, Long deptId){
+    public void makeStudent(Student student, Long dept_id){
 
         // as we know we cant directly store department object into sql database
         // so we use department_id as a foreign key and primary concept and join concept
         // so now we will first get department using the dept_id.
 
-        Department department = departmentRepository.getDepartmentById(deptId);
+        Department department = departmentRepository.getDepartmentById(dept_id);
 
         student.setDepartment(department);
+        department.getStudentList().add(student); // adding student into department student list
 
         studentRepository.save(student);
     }
@@ -44,6 +45,7 @@ public class StudentService {
         departmentRepository.save(department);
 
         student.setDepartment(department);
+        department.getStudentList().add(student);
 
         studentRepository.save(student);
 

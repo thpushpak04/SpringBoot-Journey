@@ -6,12 +6,12 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Getter
 @Setter
 @NoArgsConstructor
-@AllArgsConstructor
 
 @Entity
 public class Department {
@@ -22,6 +22,8 @@ public class Department {
 
     private String name;
 
-    @OneToMany(mappedBy = "dept_id")
-    private List<Student> studentList; // bidirectional relationship 1 to many
+    @OneToMany(mappedBy = "department")
+    private List<Student> studentList = new ArrayList<>();
+    // bidirectional relationship 1 to many
+    // initialized with arraylist because there was a null pointer exception
 }
