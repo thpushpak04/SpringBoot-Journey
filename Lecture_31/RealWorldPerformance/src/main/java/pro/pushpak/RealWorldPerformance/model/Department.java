@@ -21,6 +21,7 @@ public class Department {
 
     private String name;
 
-    @OneToMany(mappedBy = "department")
+    @OneToMany(mappedBy = "department",
+            cascade = CascadeType.ALL)//if department deletes,then students too
     private List<Student> students = new ArrayList<>();
 }

@@ -1,10 +1,7 @@
 package pro.pushpak.RealWorldPerformance.controller;
 
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import pro.pushpak.RealWorldPerformance.model.Department;
 import pro.pushpak.RealWorldPerformance.service.DepartmentService;
 
@@ -22,5 +19,11 @@ public class DepartmentController {
     public ResponseEntity<String> createDepartment(@RequestBody Department department){
         departmentService.makeDepartment(department);
         return ResponseEntity.ok("Department created");
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<String> removeDepartment(@PathVariable Long id){
+        departmentService.deleteDepartment(id);
+        return ResponseEntity.ok("department removed");
     }
 }

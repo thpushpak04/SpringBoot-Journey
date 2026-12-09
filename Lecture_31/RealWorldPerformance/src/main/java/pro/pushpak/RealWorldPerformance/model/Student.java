@@ -21,4 +21,8 @@ public class Student {
     @ManyToOne
     @JoinColumn(name = "dept_id")
     private Department department;
+
+    @OneToOne
+    @JoinColumn(name = "profile_id")
+    private Profile profile;
 }

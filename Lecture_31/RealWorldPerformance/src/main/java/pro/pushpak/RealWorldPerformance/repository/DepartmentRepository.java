@@ -17,4 +17,13 @@ public class DepartmentRepository {
     public void save(Department department){
         entityManager.persist(department);
     }
+
+    //find
+    public Department findById(Long id){
+        return entityManager.find(Department.class,id);
+    }
+
+    public void remove(Department department){
+        entityManager.remove(department);
+    }
 }
