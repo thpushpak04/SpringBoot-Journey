@@ -18,7 +18,7 @@ public class Profile {
 
     private String bio;
 
-    @OneToOne(mappedBy = "profile")
-    private Student student;
+    /**@OneToOne(mappedBy = "profile")
+    private Student student;**/
 
 }

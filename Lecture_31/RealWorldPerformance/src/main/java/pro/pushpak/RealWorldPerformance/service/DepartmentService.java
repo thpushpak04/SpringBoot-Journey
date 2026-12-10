@@ -26,7 +26,7 @@ public class DepartmentService {
     //create
     @Transactional
     public void makeDepartment(Department department){
-        Student s1 = new Student();
+        /**Student s1 = new Student();
         s1.setName("Aditya");
         s1.setDepartment(department);
 
@@ -40,9 +40,9 @@ public class DepartmentService {
 
         Student s4 = new Student();
         s4.setName("Karan");
-        s4.setDepartment(department);
+        s4.setDepartment(department);**/
 
-        department.getStudents().addAll(List.of(s1,s2,s3,s4));
+        //department.getStudents().addAll(List.of(s1,s2,s3,s4));
         //storing all students into student list in department
 
         departmentRepository.save(department);
